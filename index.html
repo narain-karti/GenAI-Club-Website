@@ -88,100 +88,107 @@
   </div>
 </section>
 
-<!-- ANIMATED ARCHITECTURAL FLOWCHART: IDEA -> REAL PRODUCT -->
+<!-- CREATIVE ORBITAL IDEA ENGINE: IDEA -> REAL PRODUCT -->
 <section class="section" id="support">
   <div class="section-bg"><img src="assets/images/pipeline-stream.jpg" alt="" loading="eager"></div>
   <div class="container">
     <div class="rv">
-      <div class="eyebrow"><svg class="ico" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg> Idea-to-Product Flowchart</div>
+      <div class="eyebrow"><svg class="ico" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg> The Idea Engine</div>
       <h2 class="h2">How we turn ideas <span class="dim">into products.</span></h2>
-      <p class="lead fc-lead">Every student at NIAT &amp; AMET University can submit an idea. Follow the live path from submission to launch.</p>
+      <p class="lead ie-lead">Every student at NIAT &amp; AMET University can plug an idea into the engine. Tap any node to trace the signal from spark to launch.</p>
     </div>
 
-    <div class="fc-shell rv" id="idea-flowchart">
-      <svg class="fc-svg" id="fc-svg" aria-hidden="true">
+    <div class="ie-shell rv" id="idea-engine" data-tone="mint">
+      <div class="ie-ambient" aria-hidden="true"></div>
+      <svg class="ie-svg" id="ie-svg" aria-hidden="true">
         <defs>
-          <marker id="fc-arr-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-            <path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#7ef2c8" stroke-width="1.6" stroke-linejoin="miter"/>
-          </marker>
-          <marker id="fc-arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-            <path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#6fe6ff" stroke-width="1.6" stroke-linejoin="miter"/>
-          </marker>
-          <marker id="fc-arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-            <path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#a494ff" stroke-width="1.6" stroke-linejoin="miter"/>
-          </marker>
-          <filter id="fc-glow" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="2.6" result="b"/>
+          <filter id="ie-glow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="3.2" result="b"/>
             <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
           </filter>
         </defs>
-        <g id="fc-paths"></g>
-        <g id="fc-labels"></g>
-        <g id="fc-pulses"></g>
+        <g id="ie-paths"></g>
+        <g id="ie-pulses"></g>
       </svg>
 
-      <div class="fc-grid">
-        <!-- Row 1: Input -> Review -> Decision -->
-        <button type="button" class="fc-node" data-step="0" data-label="STAGE 01 // INPUT" data-detail="Fill our intake sheet with your concept and contact info." id="fc-n1">
-          <div class="fc-top"><span class="fc-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.2 1.3 1.4 2.1h4.2c.2-.8.7-1.6 1.4-2.1A6 6 0 0 0 12 3z"/></svg></span><span class="fc-tag">01 // INPUT</span></div>
-          <h3>Submit Idea</h3>
-          <p>Share your concept, problem statement, and contact details.</p>
-        </button>
-
-        <button type="button" class="fc-node" data-step="1" data-label="STAGE 02 // SCREEN" data-detail="Reviewed on clarity, originality, and practical feasibility." id="fc-n2">
-          <div class="fc-top"><span class="fc-ico"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/></svg></span><span class="fc-tag">02 // SCREEN</span></div>
-          <h3>Review</h3>
-          <p>Evaluated on clarity, originality, and build feasibility.</p>
-        </button>
-
-        <div class="fc-dec-slot">
-          <button type="button" class="fc-diamond" data-step="2" data-label="DECISION // SHORTLIST" data-detail="Selected ideas enter full mentorship & build support. Others receive feedback to refine and resubmit." id="fc-dec" aria-label="Decision: Selected?">
-            <span class="fc-dec-inner">
-              <small>GATE</small>
-              <strong>Selected?</strong>
-            </span>
+      <div class="ie-stage">
+        <!-- LEFT ARC: INTAKE & SCREENING -->
+        <div class="ie-col ie-col-left">
+          <button type="button" class="ie-node is-active" id="ie-n1" data-idx="0">
+            <span class="ie-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.2 1.3 1.4 2.1h4.2c.2-.8.7-1.6 1.4-2.1A6 6 0 0 0 12 3z"/></svg></span>
+            <span class="ie-copy"><small>01 // SPARK</small><strong>Submit Idea</strong></span>
+          </button>
+          <button type="button" class="ie-node" id="ie-n2" data-idx="1">
+            <span class="ie-ico"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/></svg></span>
+            <span class="ie-copy"><small>02 // FILTER</small><strong>Review</strong></span>
+          </button>
+          <button type="button" class="ie-node ie-node-gate" id="ie-n3" data-idx="2">
+            <span class="ie-ico cyan"><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
+            <span class="ie-copy"><small>GATE // YES · NO</small><strong>Selected?</strong></span>
+          </button>
+          <button type="button" class="ie-node ie-node-fb" id="ie-fb" data-idx="6">
+            <span class="ie-ico violet"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span>
+            <span class="ie-copy"><small>↺ NOT YET</small><strong>Feedback Loop</strong></span>
           </button>
         </div>
 
-        <!-- Row 2: Mentorship <-> Build & Iterate | Feedback -->
-        <button type="button" class="fc-node" data-step="3" data-label="STAGE 03 // GUIDE" data-detail="Selected projects receive dedicated scoping, reviews, and technical guidance." id="fc-n3">
-          <div class="fc-top"><span class="fc-ico"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 6.5a3 3 0 0 1 0 5.8M18 14a5.5 5.5 0 0 1 3.5 5"/></svg></span><span class="fc-tag">03 // GUIDE</span></div>
-          <h3>Mentorship</h3>
-          <p>Dedicated direction, architecture reviews, and milestone scoping.</p>
-        </button>
-
-        <button type="button" class="fc-node" data-step="4" data-label="STAGE 04 // BUILD" data-detail="End-to-end engineering, testing, and iteration loops until the build is real." id="fc-n4">
-          <div class="fc-top"><span class="fc-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></span><span class="fc-tag">04 // BUILD</span></div>
-          <h3>Build &amp; Iterate</h3>
-          <p>End-to-end engineering, testing, and rapid review loops.</p>
-        </button>
-
-        <button type="button" class="fc-node fc-node-fb" data-step="5" data-label="NOT YET // REFINE" data-detail="Not shortlisted yet? You still get honest feedback to sharpen your idea and resubmit anytime." id="fc-fb">
-          <div class="fc-top"><span class="fc-ico violet"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span><span class="fc-tag violet">↺ REFINE</span></div>
-          <h3>Feedback</h3>
-          <p>Actionable notes so you can sharpen and resubmit anytime.</p>
-        </button>
-
-        <!-- Row 3: Dual Outcomes -->
-        <div class="fc-outcomes">
-          <button type="button" class="fc-node fc-node-out-mint" data-step="6" data-label="OUTCOME 05 // SPOTLIGHT" data-detail="One standout project each week is featured across @niat_gen_ai and official club pages." id="fc-n5">
-            <div class="fc-top"><span class="fc-ico"><svg class="ico" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 16.9 6.6 19.8l1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="fc-tag">05 // SPOTLIGHT</span></div>
-            <h3>Project of the Week</h3>
-            <p>Featured across @niat_gen_ai and all official club channels.</p>
+        <!-- CENTER: GEN.AI ORBITAL REACTOR CORE -->
+        <div class="ie-core-col">
+          <button type="button" class="ie-node ie-orbit-node" id="ie-n4" data-idx="3">
+            <span class="ie-ico cyan"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 6.5a3 3 0 0 1 0 5.8M18 14a5.5 5.5 0 0 1 3.5 5"/></svg></span>
+            <span class="ie-copy"><small>03 // GUIDE</small><strong>Mentorship</strong></span>
           </button>
 
-          <button type="button" class="fc-node fc-node-out-violet" data-step="7" data-label="OUTCOME 06 // LAUNCH" data-detail="Ship publicly, open-source your repo, or grow the project toward a real student startup." id="fc-n6">
-            <div class="fc-top"><span class="fc-ico violet"><svg class="ico" viewBox="0 0 24 24"><path d="M5 19c1-4 4-7 9-12 2-2 5-3 7-3 0 2-1 5-3 7-5 5-8 8-12 9z"/><path d="M9 15l-4-1 2-3M15 9l1 4 3-2"/></svg></span><span class="fc-tag violet">06 // LAUNCH</span></div>
-            <h3>Launch / Startup</h3>
-            <p>Ship publicly or take your build forward into a real startup.</p>
+          <button type="button" class="ie-core" id="ie-core" aria-label="Advance to next stage">
+            <span class="ie-ring ie-ring-1" aria-hidden="true"></span>
+            <span class="ie-ring ie-ring-2" aria-hidden="true"></span>
+            <span class="ie-ring ie-ring-3" aria-hidden="true"></span>
+            <span class="ie-shock" id="ie-shock" aria-hidden="true"></span>
+            <span class="ie-core-face">
+              <img src="assets/images/logo.png" alt="">
+              <span class="ie-core-num" id="ie-core-num">01 / 06</span>
+              <span class="ie-core-tag">GEN.AI ENGINE</span>
+            </span>
+          </button>
+
+          <button type="button" class="ie-node ie-orbit-node" id="ie-n5" data-idx="4">
+            <span class="ie-ico cyan"><svg class="ico" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></span>
+            <span class="ie-copy"><small>04 // FORGE</small><strong>Build &amp; Iterate</strong></span>
+          </button>
+        </div>
+
+        <!-- RIGHT ARC: REAL OUTCOMES -->
+        <div class="ie-col ie-col-right">
+          <button type="button" class="ie-node ie-node-out-mint" id="ie-n6" data-idx="5">
+            <span class="ie-ico"><svg class="ico" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 16.9 6.6 19.8l1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
+            <span class="ie-copy"><small>05 // SPOTLIGHT</small><strong>Project of the Week</strong></span>
+          </button>
+          <button type="button" class="ie-node ie-node-out-violet" id="ie-n7" data-idx="7">
+            <span class="ie-ico violet"><svg class="ico" viewBox="0 0 24 24"><path d="M5 19c1-4 4-7 9-12 2-2 5-3 7-3 0 2-1 5-3 7-5 5-8 8-12 9z"/><path d="M9 15l-4-1 2-3M15 9l1 4 3-2"/></svg></span>
+            <span class="ie-copy"><small>06 // SHIP</small><strong>Launch / Startup</strong></span>
           </button>
         </div>
       </div>
 
-      <div class="fc-status" aria-live="polite">
-        <span class="fc-dot" aria-hidden="true"></span>
-        <strong id="fc-st-lbl">STAGE 01 // INPUT</strong>
-        <span id="fc-st-txt">Fill our intake sheet with your concept and contact info.</span>
+      <!-- SPOTLIGHT DECK -->
+      <div class="ie-deck" aria-live="polite">
+        <div class="ie-deck-main">
+          <div class="ie-deck-k" id="ie-deck-k">STAGE 01 // SPARK</div>
+          <h3 class="ie-deck-title" id="ie-deck-title">Submit Your Idea</h3>
+          <p class="ie-deck-desc" id="ie-deck-desc">Fill our intake sheet with your concept, problem statement, and contact info. Solo builders and teams are welcome.</p>
+          <div class="ie-chips" id="ie-chips">
+            <span>Intake Sheet</span><span>Concept Scope</span><span>Open to All</span>
+          </div>
+        </div>
+        <div class="ie-deck-ctrl">
+          <div class="ie-bars" id="ie-bars" aria-hidden="true">
+            <i class="is-on"></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="ie-nav-btns">
+            <button type="button" class="btn btn-ghost btn-sm" id="ie-prev" aria-label="Previous stage">← Prev</button>
+            <button type="button" class="btn btn-mint btn-sm" id="ie-next" aria-label="Next stage">Next →</button>
+          </div>
+        </div>
       </div>
     </div>
 

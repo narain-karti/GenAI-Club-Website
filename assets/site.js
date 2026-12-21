@@ -290,17 +290,22 @@
   $$('.rv, .flow-node, .tree-rail').forEach((el) => revObs.observe(el));
 
   /* =======================================================
-     6B. INTERACTIVE SVG-WIRED FLOWCHART (#idea-flowchart)
+     6B. THE IDEA ENGINE — ORBITAL BEZIER CONDUITS & DECK
      ======================================================= */
-  const fcShell = $('#idea-flowchart');
-  if (fcShell) {
-    const svg = $('#fc-svg', fcShell);
-    const gPaths = $('#fc-paths', fcShell);
-    const gLabels = $('#fc-labels', fcShell);
-    const gPulses = $('#fc-pulses', fcShell);
-    const stLbl = $('#fc-st-lbl', fcShell);
-    const stTxt = $('#fc-st-txt', fcShell);
-    const items = $$('[data-step]', fcShell);
+  const ieShell = $('#idea-engine');
+  if (ieShell) {
+    const svg = $('#ie-svg', ieShell);
+    const gPaths = $('#ie-paths', ieShell);
+    const gPulses = $('#ie-pulses', ieShell);
+    const coreBtn = $('#ie-core', ieShell);
+    const coreNum = $('#ie-core-num', ieShell);
+    const shock = $('#ie-shock', ieShell);
+    const deckK = $('#ie-deck-k', ieShell);
+    const deckT = $('#ie-deck-title', ieShell);
+    const deckD = $('#ie-deck-desc', ieShell);
+    const chips = $('#ie-chips', ieShell);
+    const bars = $$('#ie-bars i', ieShell);
+    const nodes = $$('[data-idx]', ieShell);
     const SVG_NS = 'http://www.w3.org/2000/svg';
     const mk = (tag, attrs = {}) => {
       const el = document.createElementNS(SVG_NS, tag);
@@ -308,119 +313,128 @@
       return el;
     };
     const rel = (id) => {
-      const s = fcShell.getBoundingClientRect();
-      const b = $(id, fcShell).getBoundingClientRect();
+      const s = ieShell.getBoundingClientRect();
+      const b = $(id, ieShell).getBoundingClientRect();
       return { l: b.left - s.left, r: b.right - s.left, t: b.top - s.top, b: b.bottom - s.top, cx: (b.left + b.right) / 2 - s.left, cy: (b.top + b.bottom) / 2 - s.top };
     };
 
-    let edgeEls = [];
-    const buildFlowSvg = () => {
+    const STAGES = [
+      { k: 'STAGE 01 // SPARK', code: '01 / 06', tone: 'mint', title: 'Submit Your Idea', desc: 'Fill our intake sheet with your concept, problem statement, and contact info. Solo builders and teams are welcome.', tags: ['Intake Sheet', 'Concept Scope', 'Open to All'], bar: 0 },
+      { k: 'STAGE 02 // FILTER', code: '02 / 06', tone: 'mint', title: 'Review & Screening', desc: 'Core members evaluate every submission on clarity, originality, and practical feasibility.', tags: ['Clarity Check', 'Originality', 'Feasibility'], bar: 1 },
+      { k: 'DECISION GATE // SHORTLIST', code: 'GATE', tone: 'cyan', title: 'Selected for Support?', desc: 'Strongest ideas enter the GEN.AI Engine for full guidance. Not selected yet? You still get feedback to sharpen and resubmit.', tags: ['YES → Engine', 'NO → Feedback Loop'], bar: 2 },
+      { k: 'STAGE 03 // GUIDE', code: '03 / 06', tone: 'cyan', title: 'Dedicated Mentorship', desc: 'Shortlisted teams get architecture reviews, milestone scoping, and hands-on direction to unblock engineering.', tags: ['Architecture', 'Milestones', 'Reviews'], bar: 2 },
+      { k: 'STAGE 04 // FORGE', code: '04 / 06', tone: 'cyan', title: 'Build & Iterate', desc: 'Go from prototype to working AI product through rapid build cycles, testing, and honest peer reviews.', tags: ['Prototyping', 'Testing', 'Iteration'], bar: 3 },
+      { k: 'OUTCOME 05 // SPOTLIGHT', code: '05 / 06', tone: 'mint', title: 'Project of the Week', desc: 'One standout student build each week is spotlighted across @niat_gen_ai and all official club channels.', tags: ['@niat_gen_ai', 'Club Feature', 'Portfolio Proof'], bar: 4 },
+      { k: '↺ NOT YET // REFINE', code: 'RETRY', tone: 'violet', title: 'Feedback & Resubmit', desc: 'Every unshortlisted idea receives constructive notes so you can refine the scope and pitch again anytime.', tags: ['Actionable Notes', 'No Dead Ends', 'Resubmit Anytime'], bar: 1 },
+      { k: 'OUTCOME 06 // SHIP', code: '06 / 06', tone: 'violet', title: 'Launch or Startup', desc: 'Release your project publicly, open-source your repo, or take it forward toward a real student startup.', tags: ['Public Ship', 'Open Source', 'Startup Path'], bar: 5 },
+    ];
+
+    let edges = [];
+    const buildSvg = () => {
       if (!svg || window.innerWidth <= 960) return;
-      const w = fcShell.clientWidth, h = fcShell.clientHeight;
-      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-      gPaths.replaceChildren(); gLabels.replaceChildren(); gPulses.replaceChildren(); edgeEls = [];
+      svg.setAttribute('viewBox', `0 0 ${ieShell.clientWidth} ${ieShell.clientHeight}`);
+      gPaths.replaceChildren(); gPulses.replaceChildren(); edges = [];
 
-      const n1 = rel('#fc-n1'), n2 = rel('#fc-n2'), dec = rel('#fc-dec');
-      const n3 = rel('#fc-n3'), n4 = rel('#fc-n4'), fb = rel('#fc-fb');
-      const n5 = rel('#fc-n5'), n6 = rel('#fc-n6');
-      const gy = (Math.max(n1.b, n2.b, dec.b) + Math.min(n3.t, n4.t, fb.t)) / 2;
-      const fy = (Math.max(n3.b, n4.b) + Math.min(n5.t, n6.t)) / 2;
+      const n1 = rel('#ie-n1'), n2 = rel('#ie-n2'), n3 = rel('#ie-n3'), fb = rel('#ie-fb');
+      const n4 = rel('#ie-n4'), n5 = rel('#ie-n5'), c = rel('#ie-core');
+      const n6 = rel('#ie-n6'), n7 = rel('#ie-n7');
 
-      const edges = [
-        { d: `M ${n1.r} ${n1.cy} L ${n2.l - 4} ${n2.cy}`, color: '#7ef2c8', mk: 'fc-arr-mint', pulse: true, dur: '2.2s', steps: [0, 1] },
-        { d: `M ${n2.r} ${n2.cy} L ${dec.l - 4} ${dec.cy}`, color: '#6fe6ff', mk: 'fc-arr-cyan', pulse: true, dur: '2.2s', delay: '0.4s', steps: [1, 2] },
-        { d: `M ${dec.cx} ${dec.b} L ${dec.cx} ${gy} L ${n3.cx} ${gy} L ${n3.cx} ${n3.t - 4}`, color: '#7ef2c8', mk: 'fc-arr-mint', pulse: true, dur: '3.1s', delay: '0.8s', steps: [2, 3], lbl: ['YES', (dec.cx + n3.cx) / 2, gy, '#7ef2c8', 38] },
-        { d: `M ${dec.cx} ${gy} L ${fb.cx} ${fb.t - 4}`, color: '#a494ff', mk: 'fc-arr-violet', dash: true, steps: [2, 5], lbl: ['NO', dec.cx + 24, (gy + fb.t) / 2, '#a494ff', 32] },
-        { d: `M ${n3.r} ${n3.cy - 14} L ${n4.l - 4} ${n4.cy - 14}`, color: '#6fe6ff', mk: 'fc-arr-cyan', pulse: true, dur: '1.9s', delay: '1.2s', steps: [3, 4] },
-        { d: `M ${n4.l} ${n4.cy + 18} L ${n3.r + 4} ${n3.cy + 18}`, color: '#6fe6ff', mk: 'fc-arr-cyan', dash: true, steps: [3, 4], lbl: ['↺', (n3.r + n4.l) / 2, n3.cy + 18, '#6fe6ff', 22] },
-        { d: `M ${n4.cx} ${n4.b} L ${n4.cx} ${fy} L ${n5.cx} ${fy} L ${n5.cx} ${n5.t - 4}`, color: '#7ef2c8', mk: 'fc-arr-mint', pulse: true, dur: '2.6s', delay: '1.5s', steps: [4, 6] },
-        { d: `M ${n4.cx} ${fy} L ${n6.cx} ${fy} L ${n6.cx} ${n6.t - 4}`, color: '#a494ff', mk: 'fc-arr-violet', pulse: true, dur: '2.6s', delay: '1.8s', steps: [4, 7] },
+      const bez = (x1, y1, x2, y2) => {
+        const dx = Math.abs(x2 - x1) * 0.56;
+        return `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+      };
+      const defs = [
+        { d: bez(n1.r, n1.cy, c.l + 10, c.cy - 22), color: '#7ef2c8', idx: [0], pulse: true, dur: '2.4s' },
+        { d: bez(n2.r, n2.cy, c.l + 4, c.cy), color: '#7ef2c8', idx: [1], pulse: true, dur: '2.1s', delay: '0.4s' },
+        { d: bez(n3.r, n3.cy, c.l + 12, c.cy + 24), color: '#6fe6ff', idx: [2], pulse: true, dur: '2.2s', delay: '0.8s' },
+        { d: `M ${n3.cx} ${n3.b} L ${fb.cx} ${fb.t}`, color: '#a494ff', idx: [2, 6], dash: true },
+        { d: `M ${c.cx} ${n4.b} L ${c.cx} ${c.t + 12}`, color: '#6fe6ff', idx: [3], pulse: true, dur: '1.6s', delay: '0.3s' },
+        { d: `M ${c.cx} ${c.b - 12} L ${c.cx} ${n5.t}`, color: '#6fe6ff', idx: [4], pulse: true, dur: '1.6s', delay: '0.9s' },
+        { d: bez(c.r - 10, c.cy - 18, n6.l, n6.cy), color: '#7ef2c8', idx: [5], pulse: true, dur: '2.3s', delay: '1.1s' },
+        { d: bez(c.r - 10, c.cy + 18, n7.l, n7.cy), color: '#a494ff', idx: [7], pulse: true, dur: '2.3s', delay: '1.5s' },
       ];
 
-      edges.forEach((e, idx) => {
-        const p = mk('path', { d: e.d, stroke: e.color, 'marker-end': `url(#${e.mk})`, class: `fc-path ${e.dash ? 'is-dash' : 'is-draw'}` });
+      defs.forEach((e, i) => {
+        const p = mk('path', { d: e.d, stroke: e.color, class: `ie-path ${e.dash ? 'is-dash' : 'is-draw'}` });
         gPaths.appendChild(p);
         if (!e.dash) {
-          const len = Math.ceil(p.getTotalLength());
-          p.style.setProperty('--len', String(len));
-          p.style.transitionDelay = `${idx * 0.08}s`;
-        }
-        if (e.lbl) {
-          const [txt, lx, ly, col, lw] = e.lbl;
-          gLabels.appendChild(mk('rect', { x: lx - lw / 2, y: ly - 9, width: lw, height: 18, stroke: col, class: 'fc-lbl-rect' }));
-          const t = mk('text', { x: lx, y: ly, fill: col, class: 'fc-lbl-txt' });
-          t.textContent = txt;
-          gLabels.appendChild(t);
+          p.style.setProperty('--len', String(Math.ceil(p.getTotalLength())));
+          p.style.transitionDelay = `${i * 0.08}s`;
         }
         if (e.pulse && !REDUCED) {
-          const dot = mk('circle', { r: 3.6, fill: e.color, filter: 'url(#fc-glow)' });
-          const anim = mk('animateMotion', { dur: e.dur, repeatCount: 'indefinite', begin: e.delay || '0s', path: e.d });
-          dot.appendChild(anim);
+          const dot = mk('circle', { r: 3.4, fill: e.color, filter: 'url(#ie-glow)' });
+          dot.appendChild(mk('animateMotion', { dur: e.dur, repeatCount: 'indefinite', begin: e.delay || '0s', path: e.d }));
           gPulses.appendChild(dot);
         }
-        edgeEls.push({ el: p, steps: e.steps });
-      });
-
-      // Tiny junction node dots at orthogonal splits
-      [[dec.cx, gy, '#7ef2c8'], [n4.cx, fy, '#6fe6ff']].forEach(([cx, cy, fill]) => {
-        gPaths.appendChild(mk('circle', { cx, cy, r: 3.5, fill }));
+        edges.push({ el: p, idx: e.idx });
       });
     };
 
-    const setActive = (step, userTriggered = false) => {
-      items.forEach((el) => el.classList.toggle('is-active', Number(el.dataset.step) === step));
-      const cur = items.find((el) => Number(el.dataset.step) === step);
-      if (cur && stLbl && stTxt) {
-        stLbl.textContent = cur.dataset.label;
-        stTxt.textContent = cur.dataset.detail;
-      }
-      edgeEls.forEach(({ el, steps }) => {
-        const hit = steps.includes(step);
+    const order = [0, 1, 2, 3, 4, 5, 7];
+    let cur = 0, pinned = false, timer = null;
+
+    const show = (idx, user = false) => {
+      cur = idx;
+      const st = STAGES[idx];
+      ieShell.dataset.tone = st.tone;
+      nodes.forEach((n) => n.classList.toggle('is-active', Number(n.dataset.idx) === idx));
+      edges.forEach(({ el, idx: list }) => {
+        const hit = list.includes(idx);
         el.classList.toggle('is-hot', hit);
         el.classList.toggle('is-dim', !hit);
       });
-      if (userTriggered) SFX.node();
+      if (coreNum) coreNum.textContent = st.code;
+      if (deckK) deckK.textContent = st.k;
+      if (deckT) {
+        deckT.textContent = st.title;
+        if (!REDUCED) { deckT.classList.remove('is-glitch'); void deckT.offsetWidth; deckT.classList.add('is-glitch'); }
+      }
+      if (deckD) deckD.textContent = st.desc;
+      if (chips) chips.replaceChildren(...st.tags.map((t) => { const s = document.createElement('span'); s.textContent = t; return s; }));
+      bars.forEach((b, bi) => b.classList.toggle('is-on', bi <= st.bar));
+      if (shock && !REDUCED) { shock.classList.remove('is-ping'); void shock.offsetWidth; shock.classList.add('is-ping'); }
+      if (user) SFX.node();
     };
 
-    let autoTimer = null, userPinned = false;
-    const cycleOrder = [0, 1, 2, 3, 4, 6, 7];
-    let ci = 0;
-    const startAuto = () => {
-      if (REDUCED || autoTimer || userPinned) return;
-      autoTimer = setInterval(() => {
-        if (userPinned) return;
-        ci = (ci + 1) % cycleOrder.length;
-        setActive(cycleOrder[ci]);
-      }, 2400);
+    const step = (dir) => {
+      pinned = true;
+      const pos = Math.max(0, order.indexOf(cur));
+      show(order[(pos + dir + order.length) % order.length], true);
     };
 
-    items.forEach((el) => {
-      const s = Number(el.dataset.step);
-      el.addEventListener('pointerenter', () => { userPinned = true; setActive(s, true); });
-      el.addEventListener('click', () => { userPinned = true; setActive(s, true); });
-      el.addEventListener('focus', () => { userPinned = true; setActive(s, false); });
+    nodes.forEach((n) => {
+      const i = Number(n.dataset.idx);
+      n.addEventListener('pointerenter', () => { pinned = true; show(i, true); });
+      n.addEventListener('click', () => { pinned = true; show(i, true); });
+      n.addEventListener('focus', () => { pinned = true; show(i, false); });
     });
-    fcShell.addEventListener('pointerleave', () => { userPinned = false; });
+    ieShell.addEventListener('pointerleave', () => { pinned = false; });
+    if (coreBtn) coreBtn.addEventListener('click', () => step(1));
+    const prevBtn = $('#ie-prev', ieShell), nextBtn = $('#ie-next', ieShell);
+    if (prevBtn) prevBtn.addEventListener('click', () => step(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => step(1));
 
-    const fcObs = new IntersectionObserver((entries) => {
+    const obs = new IntersectionObserver((entries) => {
       if (entries.some((en) => en.isIntersecting)) {
-        fcShell.classList.add('in');
-        buildFlowSvg();
-        document.fonts?.ready.then(buildFlowSvg);
+        ieShell.classList.add('in');
+        buildSvg();
+        document.fonts?.ready.then(buildSvg);
         requestAnimationFrame(() => requestAnimationFrame(() => {
-          fcShell.classList.add('is-drawn');
-          setActive(0);
-          startAuto();
+          ieShell.classList.add('is-drawn');
+          show(0);
+          if (!REDUCED && !timer) {
+            timer = setInterval(() => { if (!pinned) { const p = Math.max(0, order.indexOf(cur)); show(order[(p + 1) % order.length]); } }, 3000);
+          }
         }));
-        fcObs.disconnect();
+        obs.disconnect();
       }
     }, { threshold: 0.14 });
-    fcObs.observe(fcShell);
+    obs.observe(ieShell);
 
     let rAF = 0;
     window.addEventListener('resize', () => {
       cancelAnimationFrame(rAF);
-      rAF = requestAnimationFrame(() => { buildFlowSvg(); if (fcShell.classList.contains('is-drawn')) fcShell.classList.add('is-drawn'); });
+      rAF = requestAnimationFrame(buildSvg);
     });
   }
 
