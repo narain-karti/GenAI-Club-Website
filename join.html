@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Join Us — Gen AI Research Club</title>
+<meta name="description" content="Student-led AI research and innovation community at NIAT College, AMET University. Research. Build. Innovate.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Join Us — Gen AI Research Club">
+<meta property="og:description" content="Student-led AI research and innovation community at NIAT College, AMET University. Research. Build. Innovate.">
+<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/0bf7409c-9fa2-4bef-a49d-34903dcc91ad.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/images/logo.png">
+<link rel="apple-touch-icon" href="assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=block">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill"></div></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="treeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7ef2c8"/>
+      <stop offset="50%" stop-color="#6fe6ff"/>
+      <stop offset="100%" stop-color="#a494ff"/>
+    </linearGradient>
+  </defs>
+</svg>
+<header class="nav-wrap" data-open="false">
+  <a class="brand" href="index.html" aria-label="Gen AI Research Club">
+    <img src="assets/images/logo.png" alt="Gen AI Research Club logo">
+    <span>GEN<em>.</em>AI</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary"><a class="nav-pill" href="index.html"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>Home</span></a><a class="nav-pill" href="about.html"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>About</span></a><a class="nav-pill" href="projects.html"><svg class="ico" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><span>Projects</span></a><a class="nav-pill" href="events.html"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Events</span></a><a class="nav-pill" href="team.html"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 6.5a3 3 0 0 1 0 5.8M18 14a5.5 5.5 0 0 1 3.5 5"/></svg><span>Team</span></a><a class="nav-pill" href="contact.html"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a><a class="nav-pill is-active cta-join" href="join.html"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg><span>Join</span></a></nav>
+  <div class="nav-right">
+    <button type="button" class="sfx-btn is-on" id="sfx-btn" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span class="sfx-lbl">SFX ON</span></button>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="nav-sheet" aria-label="Mobile menu"><a class="" href="index.html"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>Home</span></a><a class="" href="about.html"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>About</span></a><a class="" href="projects.html"><svg class="ico" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><span>Projects</span></a><a class="" href="events.html"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Events</span></a><a class="" href="team.html"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 6.5a3 3 0 0 1 0 5.8M18 14a5.5 5.5 0 0 1 3.5 5"/></svg><span>Team</span></a><a class="" href="contact.html"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a><a class="is-active cta-join" href="join.html"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg><span>Join</span></a></nav>
+</header>
+<main>
+<section class="page-hero">
+  <div class="section-bg"><img src="assets/images/join-horizon.jpg" alt=""></div>
+  <div class="container">
+    <div class="eyebrow"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg> Join The Club</div>
+    <h1 class="h1-page">Generate your <span class="dim">3D member ID.</span></h1>
+    <p class="lead">Open to all NIAT @ AMET students. Download as PDF and post directly to LinkedIn.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container"><div class="join-grid">
+  <form class="form-panel rv" id="join-form" novalidate>
+    <div class="eyebrow"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg> Fill Details</div>
+    <div class="form-row">
+      <div class="field"><label for="j-name">Full Name</label><input id="j-name" type="text" placeholder="Your name" maxlength="38" required></div>
+      <div class="field"><label for="j-email">Email / Handle</label><input id="j-email" type="text" placeholder="you@email.com" maxlength="44" required></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label for="j-role">Role</label>
+        <select id="j-role">
+          <option>General Member</option><option>Active Member</option><option>Research Member</option>
+          <option>Technical Member</option><option>Volunteer</option><option>Core Committee Applicant</option>
+        </select>
+      </div>
+      <div class="field"><label for="j-track">Focus Track</label>
+        <select id="j-track">
+          <option>LLMs</option><option>Agentic AI</option><option>RAG</option>
+          <option>Multimodal AI</option><option>Responsible AI</option><option>Applied AI</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label for="j-goal">What do you want to build?</label><textarea id="j-goal" placeholder="Short note..." maxlength="220"></textarea></div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-mint"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg> Generate ID Card</button>
+    </div>
+    <div class="form-status" id="j-status" role="status" aria-live="polite"></div>
+  </form>
+
+  <div class="card-stage rv rv-d1">
+    <div class="card-3d" id="member-card" title="Move to tilt · Click to flip">
+      <div class="card-3d-inner">
+        <div class="mc-face">
+          <div class="mc-grid"></div><div class="mc-foil"></div><div class="mc-sweep"></div>
+          <div class="mc-top">
+            <div class="mc-brand"><img src="assets/images/logo.png" alt=""><span>GEN AI · NIAT @ AMET</span></div>
+            <span class="mc-tag">2026–27</span>
+          </div>
+          <div class="mc-mid">
+            <h3 class="mc-name" id="c-name">YOUR NAME</h3>
+            <div class="mc-meta" id="c-role">GENERAL MEMBER // LLMS</div>
+          </div>
+          <div class="mc-bot">
+            <div class="mc-id"><small>TRACK</small><span id="c-track">LLMS</span></div>
+            <div class="mc-qr" id="c-qr"></div>
+          </div>
+        </div>
+        <div class="mc-face mc-back">
+          <div class="mc-grid"></div><div class="mc-foil"></div>
+          <div class="mc-top"><span class="mc-meta" style="color:var(--mint)">RESEARCH · BUILD · INNOVATE</span><span class="mc-meta" id="c-email">member@email.com</span></div>
+          <div class="mc-strip"></div>
+          <p class="mc-oath">Gen AI Research Club at NIAT, AMET University. Built on curiosity, integrity, and real execution.</p>
+          <div class="mc-meta" style="color:var(--dim)">NARAIN KARTI · PRESIDENT</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-flip"><svg class="ico" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg> Flip</button>
+      <button type="button" class="btn btn-mint btn-sm" id="btn-pdf"><svg class="ico" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg> Download PDF</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-linkedin"><svg class="ico" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Post to LinkedIn</button>
+    </div>
+  </div>
+</div></div>
+</section></main>
+<footer class="footer">
+  <div class="foot-in">
+    <span class="foot-brand"><img src="assets/images/logo.png" alt=""><span>GEN AI RESEARCH CLUB · NIAT @ AMET UNIVERSITY</span></span>
+    <div class="foot-links">
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="events.html">Events</a>
+      <a href="team.html">Team</a>
+      <a href="join.html">Join</a>
+      <a href="mailto:studyusage2008@gmail.com">studyusage2008@gmail.com</a>
+      <a href="https://www.instagram.com/niat_gen_ai?avpt=MW1ka3NkZ3lyeXNqNA==" target="_blank" rel="noopener noreferrer">@niat_gen_ai</a>
+    </div>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

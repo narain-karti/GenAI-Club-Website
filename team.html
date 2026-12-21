@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Our Team — Gen AI Research Club</title>
+<meta name="description" content="Student-led AI research and innovation community at NIAT College, AMET University. Research. Build. Innovate.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Our Team — Gen AI Research Club">
+<meta property="og:description" content="Student-led AI research and innovation community at NIAT College, AMET University. Research. Build. Innovate.">
+<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/0bf7409c-9fa2-4bef-a49d-34903dcc91ad.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/images/logo.png">
+<link rel="apple-touch-icon" href="assets/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=block">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill"></div></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="treeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7ef2c8"/>
+      <stop offset="50%" stop-color="#6fe6ff"/>
+      <stop offset="100%" stop-color="#a494ff"/>
+    </linearGradient>
+  </defs>
+</svg>
+<header class="nav-wrap" data-open="false">
+  <a class="brand" href="index.html" aria-label="Gen AI Research Club">
+    <img src="assets/images/logo.png" alt="Gen AI Research Club logo">
+    <span>GEN<em>.</em>AI</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary"><a class="nav-pill" href="index.html"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>Home</span></a><a class="nav-pill" href="about.html"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>About</span></a><a class="nav-pill" href="projects.html"><svg class="ico" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><span>Projects</span></a><a class="nav-pill" href="events.html"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Events</span></a><a class="nav-pill is-active" href="team.html"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 6.5a3 3 0 0 1 0 5.8M18 14a5.5 5.5 0 0 1 3.5 5"/></svg><span>Team</span></a><a class="nav-pill" href="contact.html"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a><a class="nav-pill cta-join" href="join.html"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg><span>Join</span></a></nav>
+  <div class="nav-right">
+    <button type="button" class="sfx-btn is-on" id="sfx-btn" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span class="sfx-lbl">SFX ON</span></button>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="nav-sheet" aria-label="Mobile menu"><a class="" href="index.html"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>Home</span></a><a class="" href="about.html"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>About</span></a><a class="" href="projects.html"><svg class="ico" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><span>Projects</span></a><a class="" href="events.html"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Events</span></a><a class="is-active" href="team.html"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 6.5a3 3 0 0 1 0 5.8M18 14a5.5 5.5 0 0 1 3.5 5"/></svg><span>Team</span></a><a class="" href="contact.html"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a><a class="cta-join" href="join.html"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg><span>Join</span></a></nav>
+</header>
+<main>
+<section class="page-hero">
+  <div class="section-bg"><img src="assets/images/vision-eclipse.jpg" alt=""></div>
+  <div class="container">
+    <div class="eyebrow"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 6.5a3 3 0 0 1 0 5.8M18 14a5.5 5.5 0 0 1 3.5 5"/></svg> Our Team</div>
+    <h1 class="h1-page">Core <span class="dim">committee.</span></h1>
+    <p class="lead">Highlighted dashed cards are open for recruitment at NIAT @ AMET University.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="pres-card rv">
+      <img class="pres-photo" src="assets/images/president-narain.jpg" alt="Narain Karti — President">
+      <div>
+        <span class="pres-badge"><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg> Confirmed · President</span>
+        <h3>Narain Karti</h3>
+        <p>Strategic direction, institutional representation at NIAT @ AMET University, core committee leadership, and end-to-end oversight of student initiatives.</p>
+        <div class="form-actions"><a class="btn btn-mint btn-sm" href="join.html">Apply for Open Roles →</a></div>
+      </div>
+    </div>
+
+    <div class="rv" style="margin-top:42px">
+      <div class="eyebrow"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg> Core Committee Roles</div>
+      <h2 class="h2">We’re <span class="dim">recruiting.</span></h2>
+    </div>
+    <div class="team-grid">
+      
+      <article class="role-card  rv" style="transition-delay:0s">
+        <div class="role-top">
+          <div class="plate-ico violet" style="margin:0"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3 4 6.5v5c0 4.8 3.4 8.5 8 9.5 4.6-1 8-4.7 8-9.5v-5z"/></svg></div>
+          <span class="tba-pill">TBA</span>
+        </div>
+        <h4>Vice President</h4>
+        <p>Executive coordination, department alignment & operational continuity.</p>
+        <a class="role-apply" href="join.html">Apply for role →</a>
+      </article>
+      <article class="role-card is-open rv" style="transition-delay:0.06s">
+        <div class="role-top">
+          <div class="plate-ico " style="margin:0"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/></svg></div>
+          <span class="open-pill">OPEN</span>
+        </div>
+        <h4>Director — R&D</h4>
+        <p>Research exploration, paper sessions, proposal review & mentorship.</p>
+        <a class="role-apply" href="join.html">Apply for role →</a>
+      </article>
+      <article class="role-card is-open rv" style="transition-delay:0.12s">
+        <div class="role-top">
+          <div class="plate-ico " style="margin:0"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.2 1.3 1.4 2.1h4.2c.2-.8.7-1.6 1.4-2.1A6 6 0 0 0 12 3z"/></svg></div>
+          <span class="open-pill">OPEN</span>
+        </div>
+        <h4>Innovation Liaison</h4>
+        <p>Collects student ideas and connects builders with teams.</p>
+        <a class="role-apply" href="join.html">Apply for role →</a>
+      </article>
+      <article class="role-card is-open rv" style="transition-delay:0s">
+        <div class="role-top">
+          <div class="plate-ico " style="margin:0"><svg class="ico" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></div>
+          <span class="open-pill">OPEN</span>
+        </div>
+        <h4>Technical & Projects Lead</h4>
+        <p>AI development, workshops, hackathons & GitHub repos.</p>
+        <a class="role-apply" href="join.html">Apply for role →</a>
+      </article>
+      <article class="role-card is-open rv" style="transition-delay:0.06s">
+        <div class="role-top">
+          <div class="plate-ico " style="margin:0"><svg class="ico" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 16.9 6.6 19.8l1-6.1-4.4-4.3 6.1-.9z"/></svg></div>
+          <span class="open-pill">OPEN</span>
+        </div>
+        <h4>Creative & Comms Lead</h4>
+        <p>Design, posters, reels, carousels & brand consistency.</p>
+        <a class="role-apply" href="join.html">Apply for role →</a>
+      </article>
+      <article class="role-card is-open rv" style="transition-delay:0.12s">
+        <div class="role-top">
+          <div class="plate-ico " style="margin:0"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <span class="open-pill">OPEN</span>
+        </div>
+        <h4>Events & Community Lead</h4>
+        <p>Workshops, seminars, registrations & volunteer coordination.</p>
+        <a class="role-apply" href="join.html">Apply for role →</a>
+      </article>
+      <article class="role-card is-open rv" style="transition-delay:0s">
+        <div class="role-top">
+          <div class="plate-ico " style="margin:0"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg></div>
+          <span class="open-pill">OPEN</span>
+        </div>
+        <h4>Industry & Partnerships</h4>
+        <p>Startups, external speakers, mentorship & collaborations.</p>
+        <a class="role-apply" href="join.html">Apply for role →</a>
+      </article>
+      <article class="role-card is-open rv" style="transition-delay:0.06s">
+        <div class="role-top">
+          <div class="plate-ico " style="margin:0"><svg class="ico" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+          <span class="open-pill">OPEN</span>
+        </div>
+        <h4>Secretary & Operations</h4>
+        <p>Meeting records, documentation & institutional reports.</p>
+        <a class="role-apply" href="join.html">Apply for role →</a>
+      </article>
+      <article class="role-card is-open rv" style="transition-delay:0.12s">
+        <div class="role-top">
+          <div class="plate-ico " style="margin:0"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+          <span class="open-pill">OPEN</span>
+        </div>
+        <h4>Web & Digital Ops Lead</h4>
+        <p>Website updates, forms, showcases & digital infrastructure.</p>
+        <a class="role-apply" href="join.html">Apply for role →</a>
+      </article>
+    </div>
+
+    <div class="rv" style="margin-top:46px">
+      <div class="eyebrow violet"><svg class="ico" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg> Six Departments</div>
+    </div>
+    <div class="grid-3" style="margin-top:12px">
+      <div class="plate rv"><div class="plate-k violet">01</div><h4>Research &amp; Development</h4><p>Paper discussions, proposals &amp; experiments.</p></div>
+      <div class="plate rv rv-d1"><div class="plate-k violet">02</div><h4>Technical Development</h4><p>AI apps, agents, APIs &amp; open-source builds.</p></div>
+      <div class="plate rv rv-d2"><div class="plate-k violet">03</div><h4>Innovation</h4><p>Ideas, problem bank &amp; project showcases.</p></div>
+      <div class="plate rv"><div class="plate-k violet">04</div><h4>Media &amp; Comms</h4><p>Design, reels, carousels &amp; announcements.</p></div>
+      <div class="plate rv rv-d1"><div class="plate-k violet">05</div><h4>Community &amp; Events</h4><p>Workshops, meetups, hackathons &amp; peer learning.</p></div>
+      <div class="plate rv rv-d2"><div class="plate-k violet">06</div><h4>Industry &amp; Relations</h4><p>Mentors, speakers, startups &amp; partnerships.</p></div>
+    </div>
+  </div>
+</section></main>
+<footer class="footer">
+  <div class="foot-in">
+    <span class="foot-brand"><img src="assets/images/logo.png" alt=""><span>GEN AI RESEARCH CLUB · NIAT @ AMET UNIVERSITY</span></span>
+    <div class="foot-links">
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="events.html">Events</a>
+      <a href="team.html">Team</a>
+      <a href="join.html">Join</a>
+      <a href="mailto:studyusage2008@gmail.com">studyusage2008@gmail.com</a>
+      <a href="https://www.instagram.com/niat_gen_ai?avpt=MW1ka3NkZ3lyeXNqNA==" target="_blank" rel="noopener noreferrer">@niat_gen_ai</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
