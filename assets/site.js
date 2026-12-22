@@ -4,7 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const CLUB_EMAIL = 'studyusage2008@gmail.com';
+  const CLUB_EMAIL = 'genaiclubofficial.01@gmail.com';
   const INSTA_URL = 'https://www.instagram.com/niat_gen_ai?avpt=MW1ka3NkZ3lyeXNqNA==';
   const SHEET_URL = window.GENAI_SHEET_URL || `mailto:${CLUB_EMAIL}?subject=${encodeURIComponent('[Project Submission] Student Idea')}`;
 

@@ -7,7 +7,7 @@
 - **Institution:** NIAT College, AMET University
 - **Eligibility:** Open to all students at NIAT & AMET University — beginners, builders, and researchers
 - **President:** Narain Karti
-- **Email:** studyusage2008@gmail.com
+- **Email:** genaiclubofficial.01@gmail.com
 - **Instagram:** https://www.instagram.com/niat_gen_ai?avpt=MW1ka3NkZ3lyeXNqNA==
 - **Website:** https://gen-ai-club-website.vercel.app/
 
@@ -47,4 +47,4 @@
 - [Events](https://gen-ai-club-website.vercel.app/events): Workshops, paper sessions, hackathons, and Beginner/Intermediate/Advanced curriculum tracks.
 - [Our Team](https://gen-ai-club-website.vercel.app/team): Leadership (President Narain Karti), open core committee recruiting roles, and the six departments.
 - [Join Us](https://gen-ai-club-website.vercel.app/join): Membership form with instant 3D Member ID card generator, credit-card-sized PDF download, and LinkedIn share composer.
-- [Contact](https://gen-ai-club-website.vercel.app/contact): Direct email (studyusage2008@gmail.com), Gmail compose link, Instagram (@niat_gen_ai), and message form.
+- [Contact](https://gen-ai-club-website.vercel.app/contact): Direct email (genaiclubofficial.01@gmail.com), Gmail compose link, Instagram (@niat_gen_ai), and message form.
