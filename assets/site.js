@@ -208,11 +208,13 @@
     };
     fit(); window.addEventListener('resize', fit);
     const draw = () => {
-      ctx.clearRect(0, 0, W, H);
-      for (const s of stars) {
-        s.y -= s.vy; if (s.y < -2) { s.y = H + 2; s.x = Math.random() * W; }
-        ctx.fillStyle = `rgba(255,255,255,${s.a.toFixed(2)})`;
-        ctx.fillRect(s.x, s.y, s.r, s.r);
+      if (document.visibilityState === 'visible') {
+        ctx.clearRect(0, 0, W, H);
+        for (const s of stars) {
+          s.y -= s.vy; if (s.y < -2) { s.y = H + 2; s.x = Math.random() * W; }
+          ctx.fillStyle = `rgba(255,255,255,${s.a.toFixed(2)})`;
+          ctx.fillRect(s.x, s.y, s.r, s.r);
+        }
       }
       requestAnimationFrame(draw);
     };
@@ -436,6 +438,183 @@
       cancelAnimationFrame(rAF);
       rAF = requestAnimationFrame(buildSvg);
     });
+  }
+
+  /* =======================================================
+     6C. INTERACTIVE HAIRLINE FOLDER ARCHIVE (#hl-archive)
+     ======================================================= */
+  const arShell = $('#hl-archive');
+  if (arShell) {
+    const svg = $('#ar-svg', arShell);
+    const arBadge = $('#ar-badge', arShell);
+    const arStamp = $('#ar-stamp', arShell);
+    const arTitle = $('#ar-title', arShell);
+    const arDesc = $('#ar-desc', arShell);
+    const arChips = $('#ar-chips', arShell);
+    const arTabs = $$('.ar-tab', arShell);
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = (tag, attrs = {}, parent = null) => {
+      const el = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+      if (parent) parent.appendChild(el);
+      return el;
+    };
+
+    const DOSSIERS = [
+      { code: '01', stamp: 'PILLAR // RESEARCH', tone: 'mint', title: 'Research & Exploration', desc: 'Paper discussions, problem framing, and guided inquiry so students move beyond tutorials into real AI questions.', tags: ['Paper Reading', 'Problem Framing', 'Guided Inquiry'] },
+      { code: '02', stamp: 'PILLAR // BUILD', tone: 'cyan', title: 'AI Development', desc: 'Hands-on building with LLMs, AI agents, RAG pipelines, APIs, and working prototypes you can actually demo.', tags: ['LLMs & APIs', 'Agentic AI', 'RAG Systems'] },
+      { code: '03', stamp: 'PILLAR // NETWORK', tone: 'violet', title: 'Community & Network', desc: 'Connect directly with curious builders across departments at NIAT College, AMET University — beginners welcome.', tags: ['Peer Learning', 'NIAT @ AMET', 'All Levels'] },
+      { code: '04', stamp: 'PILLAR // COLLAB', tone: 'mint', title: 'Research Collaborations', desc: 'Form cross-skill teams with peers, faculty advisors, and external mentors on ambitious student problems.', tags: ['Team Builds', 'Faculty Links', 'Mentors'] },
+      { code: '05', stamp: 'PILLAR // PIPELINE', tone: 'cyan', title: 'Research-to-Product', desc: 'A clear path from rough idea to scoped prototype, testing loop, showcase feature, and public launch.', tags: ['Structured Flow', 'Milestones', 'Real Shipping'] },
+      { code: '06', stamp: 'PILLAR // SUPPORT', tone: 'violet', title: 'Project Support', desc: 'Honest technical reviews, guidance when stuck, and weekly spotlight backing across official club channels.', tags: ['Code Reviews', 'Guidance', 'Weekly Feature'] },
+    ];
+
+    // 2:1 isometric projection matching original Hairline Archive tray
+    const N = DOSSIERS.length, W = 94, H = 54, G = 16, TW = 25, TH = 8, TK = 1.6;
+    const TABS = [6, 34, 62];
+    const REST = -12, BACK = -25, FWD = 21, LIFT = 26;
+    const X0 = -6, X1 = W + 6, Y0 = -9, Y1 = (N - 1) * G + 9, WH = 21, WT = 2.6;
+    const rad = (d) => (d * Math.PI) / 180;
+    const cos45 = Math.cos(rad(45)), sin45 = Math.sin(rad(45)), S = 1.92, K = 0.5;
+    const raw = (x, y, z) => [(x * cos45 - y * cos45) * S, ((x * sin45 + y * sin45) * K - z) * S];
+    // Center bounding box on (220, 178) inside 460x320 viewBox
+    const box = [[X0,Y0,0],[X1,Y1,0],[X1,Y0,0],[X0,Y1,0],[X0,Y0,H+TH+LIFT],[X1,Y0,H+TH+LIFT]].map((p) => raw(...p));
+    const xs = box.map((p) => p[0]), ys = box.map((p) => p[1]);
+    const OX = 220 - (Math.min(...xs) + Math.max(...xs)) / 2;
+    const OY = 158 - (Math.min(...ys) + Math.max(...ys)) / 2;
+    const P = (x, y, z) => { const p = raw(x, y, z); return [p[0] + OX, p[1] + OY]; };
+    const poly = (pts) => 'M' + pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('L') + 'Z';
+    const seg = (a, b) => `M${a[0].toFixed(1)},${a[1].toFixed(1)}L${b[0].toFixed(1)},${b[1].toFixed(1)}`;
+    const rectPts = (u0, v0, u1, v1) => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
+
+    const gRoot = mk('g', {}, svg);
+    // Tray floor & back wall
+    mk('path', { d: poly(rectPts(X0, Y0, X1, Y1).map(([x, y]) => P(x, y, 0))), class: 'tr-back' }, gRoot);
+    mk('path', { d: poly([P(X0, Y0, 0), P(X1, Y0, 0), P(X1, Y0, WH), P(X0, Y0, WH)]), class: 'tr-back' }, gRoot);
+    mk('path', { d: poly([P(X0, Y0, 0), P(X0, Y1, 0), P(X0, Y1, WH), P(X0, Y0, WH)]), class: 'tr-back' }, gRoot);
+    mk('path', { d: seg(P(X0 + WT, Y0 + WT, 3), P(X1 - WT, Y0 + WT, 3)), class: 'tr-lo' }, gRoot);
+
+    const beam = mk('path', { class: 'ar-beam' }, gRoot);
+
+    // Folders (back i=0 -> front i=N-1 so occlusion is exact)
+    const cards = DOSSIERS.map((d, i) => {
+      const t0 = TABS[i % 3];
+      const shape = [[0, 0], [W, 0], [W, H], [t0 + TW, H], [t0 + TW, H + TH], [t0, H + TH], [t0, H], [0, H]];
+      const grp = mk('g', { class: 'fd-grp' }, gRoot);
+      const back = mk('path', { class: 'fd-back' }, grp);
+      const face = mk('path', { class: 'fd-face' }, grp);
+      const head = mk('path', { class: 'fd-head' }, grp);
+      const rules = mk('path', { class: 'fd-rule' }, grp);
+      const dots = Array.from({ length: N }, (_, k) => mk('circle', { r: 1.15, class: `fd-dot ${k === i ? 'is-key' : ''}` }, grp));
+      const lbl = mk('text', { class: 'fd-lbl' }, grp);
+      lbl.textContent = d.code;
+      return { i, d, t0, shape, grp, back, face, head, rules, dots, lbl, a: REST, ta: REST, z: 0, tz: 0, va: 0, vz: 0 };
+    });
+
+    // Front tray wall & handle slot (occludes bottom of folders)
+    const hx = (X0 + X1) / 2;
+    mk('path', { d: poly([P(X0, Y1, 0), P(X1, Y1, 0), P(X1, Y1, WH), P(X0, Y1, WH)]), class: 'tr-front' }, gRoot);
+    mk('path', { d: poly([P(X1, Y0, 0), P(X1, Y1, 0), P(X1, Y1, WH), P(X1, Y0, WH)]), class: 'tr-front' }, gRoot);
+    mk('path', { d: poly([P(hx - 13, Y1, 7.5), P(hx + 13, Y1, 7.5), P(hx + 13, Y1, 14), P(hx - 13, Y1, 14)]), class: 'tr-lo' }, gRoot);
+    mk('path', { d: seg(P(X0, Y1, WH), P(X1, Y1, WH)) + seg(P(X1, Y0, WH), P(X1, Y1, WH)), class: 'fd-head' }, gRoot);
+
+    const drawCard = (c) => {
+      const yb = c.i * G, s = Math.sin(rad(c.a)), cs = Math.cos(rad(c.a));
+      const w = (u, v) => P(u, yb + v * s, v * cs + c.z);
+      const wb = (u, v) => P(u, yb + v * s - TK * cs, v * cs + TK * s + c.z);
+      c.back.setAttribute('d', poly(c.shape.map((p) => wb(p[0], p[1]))));
+      c.face.setAttribute('d', poly(c.shape.map((p) => w(p[0], p[1]))));
+      c.head.setAttribute('d', seg(w(7, H - 12), w(W - 7, H - 12)));
+      c.rules.setAttribute('d', [H - 22, H - 30, H - 38].map((v) => seg(w(7, v), w(W - 7, v))).join(''));
+      c.dots.forEach((el, k) => {
+        const pt = w(c.t0 + TW / 2 + (k - (N - 1) / 2) * 3.1, H + TH / 2);
+        el.setAttribute('cx', pt[0].toFixed(1));
+        el.setAttribute('cy', pt[1].toFixed(1));
+      });
+      const lp = w(9, H - 5);
+      c.lbl.setAttribute('x', lp[0].toFixed(1));
+      c.lbl.setAttribute('y', lp[1].toFixed(1));
+    };
+
+    let active = 0, pinned = false, rafId = 0, lastT = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(0.032, Math.max(0.004, (now - lastT) / 1000)); lastT = now;
+      let moving = false;
+      const k = 120, damp = 22;
+      cards.forEach((c) => {
+        const aa = (c.ta - c.a) * k - c.va * damp; c.va += aa * dt; c.a = clamp(c.a + c.va * dt, -30, 24);
+        const az = (c.tz - c.z) * k - c.vz * damp; c.vz += az * dt; c.z = clamp(c.z + c.vz * dt, 0, LIFT + 2);
+        if (Math.abs(c.ta - c.a) < 0.08 && Math.abs(c.va) < 0.08) { c.a = c.ta; c.va = 0; } else moving = true;
+        if (Math.abs(c.tz - c.z) < 0.08 && Math.abs(c.vz) < 0.08) { c.z = c.tz; c.vz = 0; } else moving = true;
+        drawCard(c);
+      });
+      const ac = cards[active];
+      if (ac) {
+        const s = Math.sin(rad(ac.a)), cs = Math.cos(rad(ac.a));
+        const tip = P(W, ac.i * G + (H - 8) * s, (H - 8) * cs + ac.z);
+        beam.setAttribute('d', `M${tip[0].toFixed(1)},${tip[1].toFixed(1)}L460,160`);
+      }
+      if (moving) rafId = requestAnimationFrame(tick); else rafId = 0;
+    };
+    const wake = () => { if (!rafId) { lastT = performance.now(); rafId = requestAnimationFrame(tick); } };
+
+    const select = (idx, user = false) => {
+      active = clamp(idx, 0, N - 1);
+      const d = DOSSIERS[active];
+      arShell.dataset.tone = d.tone;
+      cards.forEach((c, i) => {
+        c.ta = i < active ? BACK : i > active ? FWD : 0;
+        c.tz = i === active ? LIFT : 0;
+        c.grp.classList.toggle('is-hi', i === active);
+      });
+      if (arBadge) arBadge.textContent = `DOSSIER ${d.code} / 06`;
+      if (arStamp) arStamp.textContent = d.stamp;
+      if (arTitle) {
+        arTitle.textContent = d.title;
+        if (!REDUCED) { arTitle.classList.remove('is-glitch'); void arTitle.offsetWidth; arTitle.classList.add('is-glitch'); }
+      }
+      if (arDesc) arDesc.textContent = d.desc;
+      if (arChips) arChips.replaceChildren(...d.tags.map((t) => { const s = document.createElement('span'); s.textContent = t; return s; }));
+      arTabs.forEach((b, i) => { b.classList.toggle('is-active', i === active); b.setAttribute('aria-selected', String(i === active)); });
+      if (REDUCED) {
+        cards.forEach((c) => { c.a = c.ta; c.z = c.tz; c.va = 0; c.vz = 0; drawCard(c); });
+      } else {
+        wake();
+      }
+      if (user) SFX.node();
+    };
+
+    // Screen-space folder picking along the tray spine
+    const pick = (ev) => {
+      const r = svg.getBoundingClientRect();
+      const vx = ((ev.clientX - r.left) / r.width) * 460;
+      const vy = ((ev.clientY - r.top) / r.height) * 320;
+      let best = -1, bd = 1e9;
+      cards.forEach((c) => {
+        const pt = P(W / 2, c.i * G + H * 0.72 * Math.sin(rad(REST)), H * 0.72 * Math.cos(rad(REST)));
+        const d = Math.hypot(vx - pt[0], (vy - pt[1]) * 1.15);
+        if (d < bd) { bd = d; best = c.i; }
+      });
+      return bd < 130 ? best : -1;
+    };
+
+    svg.addEventListener('pointermove', (ev) => {
+      const hit = pick(ev);
+      if (hit >= 0 && hit !== active) { pinned = true; select(hit, true); }
+    });
+    svg.addEventListener('click', (ev) => {
+      const hit = pick(ev);
+      if (hit >= 0) { pinned = true; select(hit, true); }
+    });
+    arTabs.forEach((btn, i) => {
+      btn.addEventListener('click', () => { pinned = true; select(i, true); });
+      btn.addEventListener('pointerenter', () => { pinned = true; if (active !== i) select(i, true); });
+    });
+    arShell.addEventListener('pointerleave', () => { pinned = false; });
+
+    cards.forEach(drawCard);
+    select(0);
+    if (!REDUCED) setInterval(() => { if (!pinned && document.visibilityState === 'visible') select((active + 1) % N); }, 3400);
   }
 
   /* Wire Google Sheet / Form intake links */

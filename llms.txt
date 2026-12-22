@@ -1,0 +1,50 @@
+# Gen AI Research Club — NIAT @ AMET University
+
+> A student-led AI research and innovation community based at NIAT College, AMET University. Open to all students across departments and skill levels. Tagline: "Research. Build. Innovate. Beyond Learning. Into Innovation."
+
+## Key Facts
+- **Name:** Gen AI Research Club (GEN.AI)
+- **Institution:** NIAT College, AMET University
+- **Eligibility:** Open to all students at NIAT & AMET University — beginners, builders, and researchers
+- **President:** Narain Karti
+- **Email:** studyusage2008@gmail.com
+- **Instagram:** https://www.instagram.com/niat_gen_ai?avpt=MW1ka3NkZ3lyeXNqNA==
+- **Website:** https://gen-ai-club-website.vercel.app/
+
+## How We Turn Ideas Into Products (The Idea Engine)
+1. **Submit Idea:** Students submit their concept, problem statement, and contact info via the intake sheet or email form.
+2. **Review & Screening:** Submissions are evaluated on clarity, originality, and practical feasibility.
+3. **Selection Gate:** Strongest ideas enter full club mentorship and build support; unshortlisted ideas still receive constructive feedback to refine and resubmit anytime.
+4. **Mentorship & Build:** Architecture reviews, milestone scoping, end-to-end engineering, testing, and iteration loops.
+5. **Project of the Week:** One standout student build each week is spotlighted across @niat_gen_ai and official club channels.
+6. **Launch / Startup:** Support for shipping publicly, open-sourcing repositories, or taking the build toward a student startup.
+
+## Six Core Pillars (What Members Get)
+- **Research & Exploration:** Paper discussions, problem framing, and guided inquiry.
+- **AI Development:** LLMs, AI agents, RAG pipelines, APIs, and working prototypes.
+- **Community & Network:** Peer learning across departments at NIAT & AMET University.
+- **Research Collaborations:** Teamwork with peers, faculty advisors, and external mentors.
+- **Research-to-Product:** Structured workflow from raw idea to shipped product.
+- **Project Support:** Technical reviews, guidance, and weekly showcase backing.
+
+## Six Departments
+1. Research & Development
+2. Technical Development
+3. Innovation
+4. Media & Comms
+5. Community & Events
+6. Industry & Relations
+
+## Learning Tracks (Events & Curriculum)
+- **Beginner:** Intro to Gen AI, Prompt Engineering, Python for AI, AI Tools, Intro to ML, LLM APIs
+- **Intermediate:** RAG Apps, Vector Databases, AI Agents, Fine-Tuning, Computer Vision, AI Products
+- **Advanced:** LLM Research, Agent Eval, Multimodal, Research Methods, Optimisation, AI Safety
+
+## Pages
+- [Home](https://gen-ai-club-website.vercel.app/): Overview, The Idea Engine (idea-to-product pipeline), interactive dossier archive of core pillars, Project of the Week, 3D Member ID generator, and contact form.
+- [About Us](https://gen-ai-club-website.vercel.app/about): Club overview, vision, mission, president profile (Narain Karti), recurring activities, and core values.
+- [Projects](https://gen-ai-club-website.vercel.app/projects): Student project showcase and submission portal.
+- [Events](https://gen-ai-club-website.vercel.app/events): Workshops, paper sessions, hackathons, and Beginner/Intermediate/Advanced curriculum tracks.
+- [Our Team](https://gen-ai-club-website.vercel.app/team): Leadership (President Narain Karti), open core committee recruiting roles, and the six departments.
+- [Join Us](https://gen-ai-club-website.vercel.app/join): Membership form with instant 3D Member ID card generator, credit-card-sized PDF download, and LinkedIn share composer.
+- [Contact](https://gen-ai-club-website.vercel.app/contact): Direct email (studyusage2008@gmail.com), Gmail compose link, Instagram (@niat_gen_ai), and message form.
