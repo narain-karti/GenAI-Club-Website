@@ -34,11 +34,13 @@
 @supports not (width: max(1px,1vw)){ :root{ --u: calc(100vw / 1563); } }
 
 *,*::before,*::after{box-sizing:border-box}
-html{background:var(--bg);color-scheme:dark;overflow-x:clip;scroll-behavior:smooth}
+html{background:var(--bg);color-scheme:dark;overflow-x:clip;scroll-behavior:smooth;scrollbar-width:none}
 body{
   margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;width:100%;
   font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;
+  scrollbar-width:none;
 }
+html::-webkit-scrollbar,body::-webkit-scrollbar,.nav-sheet::-webkit-scrollbar{display:none;width:0;height:0}
 a{color:inherit}
 button,input,select,textarea{font-family:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
@@ -212,7 +214,7 @@ svg.ico{width:15px;height:15px;flex-shrink:0;display:block;stroke:currentColor;f
 }
 .nav-sheet{
   display:none;position:absolute;top:calc(100% + 10px);right:12px;
-  width:min(260px,calc(100vw - 24px));max-height:calc(100dvh - 88px);overflow-y:auto;
+  width:min(260px,calc(100vw - 24px));max-height:calc(100dvh - 88px);overflow-y:auto;scrollbar-width:none;
   padding:10px;border-radius:0;clip-path:var(--cut-md);
   background:rgba(6,8,12,.96);border:1px solid rgba(255,255,255,.2);
   -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);

@@ -3,7 +3,7 @@
 > A student-led AI research and innovation community based at NIAT College, AMET University. Open to all students across departments and skill levels. Tagline: "Research. Build. Innovate. Beyond Learning. Into Innovation."
 
 ## Key Facts
-- **Name:** Gen AI Research Club (GEN.AI)
+- **Name:** Gen AI Research Club (GEN AI)
 - **Institution:** NIAT College, AMET University
 - **Eligibility:** Open to all students at NIAT & AMET University — beginners, builders, and researchers
 - **President:** Narain Karti

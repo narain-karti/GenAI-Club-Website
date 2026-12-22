@@ -323,7 +323,7 @@
     const STAGES = [
       { k: 'STAGE 01 // SPARK', code: '01 / 06', tone: 'mint', title: 'Submit Your Idea', desc: 'Fill our intake sheet with your concept, problem statement, and contact info. Solo builders and teams are welcome.', tags: ['Intake Sheet', 'Concept Scope', 'Open to All'], bar: 0 },
       { k: 'STAGE 02 // FILTER', code: '02 / 06', tone: 'mint', title: 'Review & Screening', desc: 'Core members evaluate every submission on clarity, originality, and practical feasibility.', tags: ['Clarity Check', 'Originality', 'Feasibility'], bar: 1 },
-      { k: 'DECISION GATE // SHORTLIST', code: 'GATE', tone: 'cyan', title: 'Selected for Support?', desc: 'Strongest ideas enter the GEN.AI Engine for full guidance. Not selected yet? You still get feedback to sharpen and resubmit.', tags: ['YES → Engine', 'NO → Feedback Loop'], bar: 2 },
+      { k: 'DECISION GATE // SHORTLIST', code: 'GATE', tone: 'cyan', title: 'Selected for Support?', desc: 'Strongest ideas enter the GEN AI Engine for full guidance. Not selected yet? You still get feedback to sharpen and resubmit.', tags: ['YES → Engine', 'NO → Feedback Loop'], bar: 2 },
       { k: 'STAGE 03 // GUIDE', code: '03 / 06', tone: 'cyan', title: 'Dedicated Mentorship', desc: 'Shortlisted teams get architecture reviews, milestone scoping, and hands-on direction to unblock engineering.', tags: ['Architecture', 'Milestones', 'Reviews'], bar: 2 },
       { k: 'STAGE 04 // FORGE', code: '04 / 06', tone: 'cyan', title: 'Build & Iterate', desc: 'Go from prototype to working AI product through rapid build cycles, testing, and honest peer reviews.', tags: ['Prototyping', 'Testing', 'Iteration'], bar: 3 },
       { k: 'OUTCOME 05 // SPOTLIGHT', code: '05 / 06', tone: 'mint', title: 'Project of the Week', desc: 'One standout student build each week is spotlighted across @niat_gen_ai and all official club channels.', tags: ['@niat_gen_ai', 'Club Feature', 'Portfolio Proof'], bar: 4 },
@@ -373,7 +373,7 @@
     };
 
     const order = [0, 1, 2, 3, 4, 5, 7];
-    let cur = 0, pinned = false, timer = null;
+    let cur = 0;
 
     const show = (idx, user = false) => {
       cur = idx;
@@ -399,18 +399,14 @@
     };
 
     const step = (dir) => {
-      pinned = true;
       const pos = Math.max(0, order.indexOf(cur));
       show(order[(pos + dir + order.length) % order.length], true);
     };
 
     nodes.forEach((n) => {
       const i = Number(n.dataset.idx);
-      n.addEventListener('pointerenter', () => { pinned = true; show(i, true); });
-      n.addEventListener('click', () => { pinned = true; show(i, true); });
-      n.addEventListener('focus', () => { pinned = true; show(i, false); });
+      n.addEventListener('click', () => { show(i, true); });
     });
-    ieShell.addEventListener('pointerleave', () => { pinned = false; });
     if (coreBtn) coreBtn.addEventListener('click', () => step(1));
     const prevBtn = $('#ie-prev', ieShell), nextBtn = $('#ie-next', ieShell);
     if (prevBtn) prevBtn.addEventListener('click', () => step(-1));
@@ -424,9 +420,6 @@
         requestAnimationFrame(() => requestAnimationFrame(() => {
           ieShell.classList.add('is-drawn');
           show(0);
-          if (!REDUCED && !timer) {
-            timer = setInterval(() => { if (!pinned) { const p = Math.max(0, order.indexOf(cur)); show(order[(p + 1) % order.length]); } }, 3000);
-          }
         }));
         obs.disconnect();
       }
