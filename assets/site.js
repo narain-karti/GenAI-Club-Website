@@ -6,7 +6,7 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const CLUB_EMAIL = 'genaiclubofficial.01@gmail.com';
   const INSTA_URL = 'https://www.instagram.com/niat_gen_ai?avpt=MW1ka3NkZ3lyeXNqNA==';
-  const SHEET_URL = window.GENAI_SHEET_URL || `mailto:${CLUB_EMAIL}?subject=${encodeURIComponent('[Project Submission] Student Idea')}`;
+  const SHEET_URL = window.GENAI_SHEET_URL || 'https://docs.google.com/forms/d/e/1FAIpQLSeBX0Qav-nhesxSX1D1z_5ffAiOWaAWwErXld8pZzHS_EigMg/viewform?usp=header';
 
   /* =======================================================
      1. TECHY GLITCH WEB AUDIO ENGINE
@@ -373,7 +373,7 @@
     };
 
     const order = [0, 1, 2, 3, 4, 5, 7];
-    let cur = 0;
+    let cur = 0, pinned = false, timer = null;
 
     const show = (idx, user = false) => {
       cur = idx;
@@ -399,14 +399,18 @@
     };
 
     const step = (dir) => {
+      pinned = true;
       const pos = Math.max(0, order.indexOf(cur));
       show(order[(pos + dir + order.length) % order.length], true);
     };
 
     nodes.forEach((n) => {
       const i = Number(n.dataset.idx);
-      n.addEventListener('click', () => { show(i, true); });
+      n.addEventListener('pointerenter', () => { pinned = true; show(i, true); });
+      n.addEventListener('click', () => { pinned = true; show(i, true); });
+      n.addEventListener('focus', () => { pinned = true; show(i, false); });
     });
+    ieShell.addEventListener('pointerleave', () => { pinned = false; });
     if (coreBtn) coreBtn.addEventListener('click', () => step(1));
     const prevBtn = $('#ie-prev', ieShell), nextBtn = $('#ie-next', ieShell);
     if (prevBtn) prevBtn.addEventListener('click', () => step(-1));
@@ -420,6 +424,9 @@
         requestAnimationFrame(() => requestAnimationFrame(() => {
           ieShell.classList.add('is-drawn');
           show(0);
+          if (!REDUCED && !timer) {
+            timer = setInterval(() => { if (!pinned && document.visibilityState === 'visible') { const p = Math.max(0, order.indexOf(cur)); show(order[(p + 1) % order.length]); } }, 3000);
+          }
         }));
         obs.disconnect();
       }
